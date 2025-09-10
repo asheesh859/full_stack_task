@@ -79,7 +79,7 @@ export class HomeComponent {
 
   onSubmit() {
     const data = this.AddUser.value;
-    this._commonService.postData('/api/users', data).subscribe(response => {
+    this._commonService.postData('api/users', data).subscribe(response => {
       console.log(response);
       alert(response.Message);
       this.ngOnInit();

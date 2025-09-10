@@ -19,7 +19,7 @@ allowedUsers = [
   { email: 'user@example.com', password: 'password123' },
   { email: 'admin@example.com', password: 'admin123' }
 ];
-  constructor(private formBuiler: FormBuilder, private _route: Router , private _commonService : CommonService) { }
+  constructor(private formBuiler: FormBuilder, private _route: Router) { }
   ngOnInit(): void {
 
     this.loginForm = this.formBuiler.group({
@@ -35,12 +35,12 @@ allowedUsers = [
   if (user) {
     alert('Login successful!');
     localStorage.setItem('currentUser', JSON.stringify(user));
-    this._route.navigate(['home']);
+    this._route.navigateByUrl('/home');
   } else {
     alert('Invalid email or password');
     this.loginForm.reset({ email: '', password: '' });
   }
-    this._route.navigate(['home']);
+    // this._route.navigate(['home']);
     console.log(formData);
   }
   
