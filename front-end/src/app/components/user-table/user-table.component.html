@@ -1,0 +1,30 @@
+<h3>User Details</h3>
+<table class="table table-bordered table-striped" *ngIf="users.length > 0; else noData">
+  <thead class="table-dark">
+    <tr>
+      <th>Name</th>
+      <th>Mobile No</th>
+      <th>Address</th>
+      <th>Skills</th>
+      <th>Hobbies</th>
+      <th>Photo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.name }}</td>
+      <td>{{ user.mobileNo }}</td>
+      <td>{{ user.address }}</td>
+      <td>{{ user.skills }}</td>
+      <td>{{ user.hobbies }}</td>
+      <td>
+        <img *ngIf="user.photoUrl" [src]="user.photoUrl" alt="Photo" width="80" height="80" style="object-fit: cover; border-radius: 4px;" />
+        <span *ngIf="!user.photoUrl">No Photo</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<ng-template #noData>
+  <p>No user details found.</p>
+</ng-template>
+
